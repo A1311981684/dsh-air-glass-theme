@@ -558,7 +558,10 @@ body[data-ds-dark-theme] ::selection {
 
 [class*='_rightbarCol'] [class*='_emptyTabHost'],
 [class*='_rightbarCol'] [class*='_paneBody'],
-[class*='_rightbarCol'] [class*='_tabStrip'] {
+[class*='_rightbarCol'] [class*='_tabStrip'],
+/* the tab host and its pane also paint the page base tone over the glass */
+[class*='_rightbarCol'] [class*='_tabHost'],
+[class*='_rightbarCol'] [class*='_pane_'] {
   background: transparent !important;
 }
 
