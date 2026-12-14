@@ -56,15 +56,16 @@ After installing, refresh the DSH page once.
 | Option | Values | What it does |
 | --- | --- | --- |
 | Theme switch | On / Off | Off restores stock DSH; the stylesheet stays loaded but matches nothing |
-| Theme set | Light / Dark | The two designed sets. Choosing one writes through DSH's own Appearance setting, so the rest of the app follows |
-| Preset | Air / Frost / Plain | Material only: neutral air, cool frost paper, or flat neutral — each has its own light and dark form |
+| Light presets | Air / Frost / Plain | The three bright sets. Picking one switches DSH to the light appearance |
+| Dark presets | Ink Night / Deep Mist / Dusk Grove | The three dark sets: neutral obsidian, cool blue-grey, green-black. Picking one switches DSH to the dark appearance |
 | Strength | Subtle / Normal / Vivid | Material temperature and thickness: silver thin glass ↔ neutral ↔ icy thick glass, stronger shadows |
 | Motion | On / Off | Off removes transitions, hover lifts and animations; layout unchanged |
 
 Presets and strength also reach dialogs, menus, confirmations and floating
-windows. Light and dark are the two designed sets, chosen inside this row; they
-stay in sync with DSH's **Appearance** setting, so changing it anywhere updates
-the theme too. Material choices are saved in this browser.
+windows. Picking a preset switches DSH's **Appearance** to that set's light or
+dark; changing Appearance elsewhere re-selects the last preset you used in that
+set, so the two sides never disagree. Material choices are saved in this
+browser.
 
 Do not run this alongside another full-shell theme.
 

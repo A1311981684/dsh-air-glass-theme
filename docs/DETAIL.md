@@ -1,7 +1,7 @@
-![Air Glass light set on the DSH home screen](screens/home-air.png)
+![Air — the default light set](screens/home-air.png)
 
-![Air Glass light/dark choice in Settings → General](screens/settings-light.png)
+![Light and dark presets in Settings → General → Air Glass](screens/settings-light.png)
 
-![Air Glass dark set in Settings](screens/settings-dark.png)
+![Ink Night — the neutral dark set](screens/home-ink.png)
 
-![Air Glass frost preset on the home screen](screens/home-frost.png)
+![Dusk Grove — the green-black dark set](screens/home-grove.png)

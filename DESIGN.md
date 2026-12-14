@@ -48,12 +48,15 @@ them.
 
 ## Settings
 
-- **Theme set** — Light and Dark are two designed sets. The row's Light/Dark
-  choice writes through DSH's Appearance service (single source of truth), so
-  the whole app switches together.
-- **Preset** — Air (neutral mesh), Frost (cooler icy field, cool paper, cool
-  glass, lighter shadows), Plain (no gradients, no blur, near-solid surfaces);
-  each preset is defined for both sets.
+- **Light presets** — Air (neutral mesh), Frost (cooler icy field, cool paper,
+  cool glass, lighter shadows), Plain (no gradients, no blur, near-solid
+  surfaces).
+- **Dark presets** — Ink Night (neutral obsidian), Deep Mist (cool blue-grey,
+  lifted charcoal), Dusk Grove (green-black). Each has its own paper, glass and
+  air-field tints instead of sharing one inverted palette.
+- The preset is the source of truth for light or dark: choosing one also sets
+  DSH's Appearance, and changing Appearance elsewhere re-selects the remembered
+  preset of that set.
 - **Strength** — Subtle / Normal / Vivid: silver thin glass ↔ neutral ↔ icy thick
   glass with deeper air and stronger shadows.
 - **Motion** — a 140ms colour fade on control surfaces; primary actions keep a

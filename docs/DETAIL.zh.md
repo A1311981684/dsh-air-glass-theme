@@ -1,7 +1,7 @@
-![空气玻璃明亮主题下的 DSH 首页](screens/home-air.png)
+![空气——默认的明亮主题](screens/home-air.png)
 
-![设置 → 通用设置里的主题明暗选择](screens/settings-light.png)
+![设置 → 通用设置里的明亮 / 暗黑预设](screens/settings-light.png)
 
-![空气玻璃暗黑主题下的设置页](screens/settings-dark.png)
+![墨夜——中性暗黑主题](screens/home-ink.png)
 
-![空气玻璃「霜白」预设的首页效果](screens/home-frost.png)
+![暮林——深绿暗黑主题](screens/home-grove.png)
