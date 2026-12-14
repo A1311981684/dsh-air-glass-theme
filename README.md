@@ -1,5 +1,7 @@
 # Air Glass · 空气玻璃
 
+[![npm](https://img.shields.io/npm/v/dsh-air-glass-theme)](https://www.npmjs.com/package/dsh-air-glass-theme)
+
 An Apple-inspired air-and-glass theme for the **DeepSeek Harness (DSH) web UI**.
 It skins the shell — pale air field, frosted glass chrome, near-opaque white
 content plinths, ink primary actions and one jade accent — without touching
@@ -25,7 +27,16 @@ Requires DSH `>=0.2.2-rc.5 <0.3.0`.
    (The repository root is itself the DSH bundle: `dsh.bundle.patch` points at
    `./cordis.patch.yml`, and `client.js` is the browser module.)
 
-2. **Through a plugin index (git source)**
+2. **From npm**
+
+   ```
+   dsh-air-glass-theme@0.1.5
+   ```
+
+   Use it as the install target of a format-1 plugin index entry, or paste it in
+   the plugin manager's install field when that accepts npm specs.
+
+3. **Through a plugin index (git source)**
 
    Add this repository to a format-1 plugin index, or install the bundle with a
    git spec pinned to a commit:
@@ -34,7 +45,7 @@ Requires DSH `>=0.2.2-rc.5 <0.3.0`.
    git+https://github.com/A1311981684/dsh-air-glass-theme.git#<commit>
    ```
 
-   After installing, refresh the DSH page once.
+After installing, refresh the DSH page once.
 
 ## Settings
 
