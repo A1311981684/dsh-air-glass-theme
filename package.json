@@ -1,0 +1,57 @@
+{
+  "name": "dsh-air-glass-theme",
+  "version": "0.1.5",
+  "description": "Air Glass — an Apple-inspired air-and-glass theme for the DeepSeek Harness web UI.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/A1311981684/dsh-air-glass-theme.git"
+  },
+  "homepage": "https://github.com/A1311981684/dsh-air-glass-theme",
+  "bugs": {
+    "url": "https://github.com/A1311981684/dsh-air-glass-theme/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "theme",
+    "glass",
+    "ui"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "src",
+    "tools",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  }
+}

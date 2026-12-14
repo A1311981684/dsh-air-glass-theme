@@ -1,0 +1,93 @@
+# Air Glass — design notes
+
+An air-and-glass interface language for the DSH web UI, inspired by Apple's
+iOS 26 design direction (Materials, Layout, Color, Typography). Only the design
+language is reused: no Apple trademarks, logos, SF Symbols, product screenshots
+or business assets appear in this theme. All icons and preview artwork here are
+original SVG.
+
+## Two layers, never mixed
+
+1. **Content layer** — the user's stuff: lists, cards, messages, code. Opaque,
+   calm, legible, on a pale luminous "air" field. Never dead white.
+2. **Floating glass layer** — controls and chrome: sidebar, right rail, composer,
+   menus, popovers. Translucent, blurred, rim-lit, reacting to what scrolls
+   underneath.
+
+The shell treats the sidebar, right rail and composer as glass, and the
+conversation/plugin pages as a near-opaque white plinth. Cards and list rows are
+never glass; glass never stacks on glass.
+
+## Palette
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Air base | `#F2F4F7` + ice/silver/mint gradients | `#121216` + deep cool/warm/green gradients |
+| Content plinth | white 90% | `#17171B` 92% |
+| Glass | white 50–62% + 34px blur | `#26262D` 50–56% + 34px blur |
+| Ink | `#111114` | `#F4F4F6` |
+| Titanium | `#5F6067` | `#A4A5AC` |
+| Titanium-2 (captions) | `#73747C` (≈4.6:1 on white) | `#8B8C95` |
+| Jade — only for "alive / improved" | `#128A5F` | `#38C08C` |
+| Ember — destructive only | `#D9480F` | `#F0815A` |
+
+There is no brand blue: primary actions are ink, selection is ink, and jade is
+reserved for success, focus and live indicators (well under 2% of the surface).
+
+## Geometry
+
+Concentric corner scale: panel `26px`, sidebar/right rail `24px`, card `16px`,
+inner tile `12px`. A 0.5px top-lit rim plus one very soft ambient shadow replaces
+dense borders. Desktop proportions: 12px window inset and 12px gaps keep a thin
+air field visible; the empty state keeps a faint mint glow rather than adding
+filler content.
+
+Typography follows the OS: `-apple-system`, Segoe UI, PingFang SC and friends.
+No web fonts are downloaded. Numbers stay tabular where the shell already sets
+them.
+
+## Settings
+
+- **Preset** — Air (neutral mesh), Frost (cooler icy field, cool paper, cool
+  glass, lighter shadows), Plain (no gradients, no blur, near-solid surfaces).
+- **Strength** — Subtle / Normal / Vivid: silver thin glass ↔ neutral ↔ icy thick
+  glass with deeper air and stronger shadows.
+- **Motion** — a 140ms colour fade on control surfaces; primary actions keep a
+  small lift. Off removes all transitions and hover movement.
+
+Preset and strength are applied as `data-ag-preset` / `data-ag-vivid` attributes
+on `<html>` and feed a set of `--ag-*` material variables. Surfaces in the shell,
+dialogs, menus and floating windows derive from `--ag-panel-rgb` /
+`--ag-glass-rgb`, so the whole product changes tone together. Inverted ink
+surfaces (toasts, tooltips, hovercards) intentionally stay ink.
+
+An early iteration only changed the opacity/blur of the white glass. On a
+near-white empty screen that moved fewer than 6% of pixels by a visible amount —
+Frost looked identical to Air. Presets and strength therefore change the
+large-area tone first (paper and glass tint, air field colour) and leave opacity
+and blur as secondary cues.
+
+## Implementation notes
+
+- `src/theme.css` is the single stylesheet source; `tools/build.mjs` inlines it
+  into `client.js`.
+- Every selector is prefixed with `html[data-dsh-air-glass]` at build time: DSH
+  mounts its own theme/component stylesheets after client plugins, so equal
+  specificity would lose the cascade.
+- The client half injects one `<style>` element inside `ctx.effect`, writes the
+  `data-ag-*` attributes, keeps settings in `localStorage`
+  (`dsh-air-glass.settings.v1`) and registers the settings row through
+  `settings.general.item`. Disabling the plugin removes styles and attributes.
+- The client bundle is immutable-cached by DSH; bump `version` and re-install
+  for every client-side change (see README).
+
+## Known limitations
+
+- Settings are stored per browser.
+- Panel styling uses DSH's hash-suffixed class names (`_sidebarCol`,
+  `_centerCol`, `_rightbarCol`, composer `_card`); a DSH major UI refactor can
+  require selector updates.
+- One shell theme at a time: do not combine with another full-shell theme.
+- Scroll thumbs reach the ends of their tracks; the 26px panel corner can clip
+  the very end by a couple of pixels. A larger track margin was tried and
+  reverted — it read as "cannot scroll to the bottom".

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Air Glass",
+    "description": "An Apple-inspired interface language for the DSH web UI: a pale air gradient, frosted glass navigation, white content plinths with concentric corners and a top-lit rim, ink primary actions and one jade accent for live data. Light or dark follows DSH's Appearance setting; presets and strength only change material and tone, and choosing Frost also switches Appearance to Light. In Settings → General → Air Glass, switch it on or off, pick a preset (Air / Frost / Plain), and tune strength and motion; the choice is saved in this browser. You can also disable it from the Plugins page. Do not run it alongside another full-shell theme. Only the interface skin changes; sessions, settings and agent behavior stay the same.",
+    "detail": "docs/DETAIL.md"
+  }
+}
