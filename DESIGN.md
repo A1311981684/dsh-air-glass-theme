@@ -48,8 +48,12 @@ them.
 
 ## Settings
 
+- **Theme set** — Light and Dark are two designed sets. The row's Light/Dark
+  choice writes through DSH's Appearance service (single source of truth), so
+  the whole app switches together.
 - **Preset** — Air (neutral mesh), Frost (cooler icy field, cool paper, cool
-  glass, lighter shadows), Plain (no gradients, no blur, near-solid surfaces).
+  glass, lighter shadows), Plain (no gradients, no blur, near-solid surfaces);
+  each preset is defined for both sets.
 - **Strength** — Subtle / Normal / Vivid: silver thin glass ↔ neutral ↔ icy thick
   glass with deeper air and stronger shadows.
 - **Motion** — a 140ms colour fade on control surfaces; primary actions keep a

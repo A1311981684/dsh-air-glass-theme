@@ -56,14 +56,15 @@ After installing, refresh the DSH page once.
 | Option | Values | What it does |
 | --- | --- | --- |
 | Theme switch | On / Off | Off restores stock DSH; the stylesheet stays loaded but matches nothing |
-| Preset | Air / Frost / Plain | Whole-page tone: neutral air, cool frost paper, or flat neutral |
+| Theme set | Light / Dark | The two designed sets. Choosing one writes through DSH's own Appearance setting, so the rest of the app follows |
+| Preset | Air / Frost / Plain | Material only: neutral air, cool frost paper, or flat neutral — each has its own light and dark form |
 | Strength | Subtle / Normal / Vivid | Material temperature and thickness: silver thin glass ↔ neutral ↔ icy thick glass, stronger shadows |
 | Motion | On / Off | Off removes transitions, hover lifts and animations; layout unchanged |
 
 Presets and strength also reach dialogs, menus, confirmations and floating
-windows. Light/dark follows DSH's own **Appearance** setting (choosing Frost also
-switches Appearance to Light once; later manual appearance changes are
-respected). The choice is saved in this browser.
+windows. Light and dark are the two designed sets, chosen inside this row; they
+stay in sync with DSH's **Appearance** setting, so changing it anywhere updates
+the theme too. Material choices are saved in this browser.
 
 Do not run this alongside another full-shell theme.
 

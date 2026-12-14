@@ -23,8 +23,11 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: '空气玻璃',
-      description: '半透明玻璃面板、空气底色与墨色主操作。预设和浓度只改材质与色调，界面亮暗跟随上方「外观」设置；选「霜白」时会顺手把外观切到「浅色」。关闭后恢复 DSH 原样。',
+      description: '半透明玻璃面板、空气底色与墨色主操作。主题分明亮、暗黑两套，在这里直接选；预设和浓度只改材质与色调。关闭后恢复 DSH 原样。',
       enabled: '主题总开关',
+      mode: '主题明暗',
+      'mode.light': '明亮',
+      'mode.dark': '暗黑',
       preset: '预设',
       vividness: '浓度',
       motion: '动效',
@@ -36,14 +39,16 @@ window.__ModuleLoader__.load({
       'vividness.subtle': '淡',
       'vividness.normal': '中',
       'vividness.vivid': '浓',
-      'status.local': '设置保存在本机浏览器',
-      'status.dark': '当前为深色外观（由「外观」决定）；切到「浅色」即可看到明亮版',
+      'status.local': '明暗会同步到上方「外观」设置；其余选项保存在本机浏览器',
     }
 
     const EN = {
       title: 'Air Glass',
-      description: 'Translucent glass panels, a pale air backdrop and ink primary actions. Presets and strength only change material and tone; light or dark follows the Appearance setting above. Choosing Frost also switches Appearance to Light. Turning it off restores DSH.',
+      description: 'Translucent glass panels, a pale air backdrop and ink primary actions. The theme comes in two sets — Light and Dark — chosen here; presets and strength only change material and tone. Turning it off restores DSH.',
       enabled: 'Theme switch',
+      mode: 'Light / dark',
+      'mode.light': 'Light',
+      'mode.dark': 'Dark',
       preset: 'Preset',
       vividness: 'Strength',
       motion: 'Motion',
@@ -55,8 +60,7 @@ window.__ModuleLoader__.load({
       'vividness.subtle': 'Subtle',
       'vividness.normal': 'Normal',
       'vividness.vivid': 'Vivid',
-      'status.local': 'Saved in this browser',
-      'status.dark': 'Dark appearance is active (set by Appearance). Switch it to Light for the bright version.',
+      'status.local': 'Light / dark syncs to the Appearance setting above; the rest is saved in this browser',
     }
 
     const S = {
@@ -236,6 +240,17 @@ window.__ModuleLoader__.load({
           }, settings.enabled ? t('on') : t('off')),
         ),
         h('div', { style: S.row },
+          h('span', { style: S.label }, t('mode')),
+          h('div', { style: S.options }, ['light', 'dark'].map(mode =>
+            h('button', {
+              key: mode,
+              type: 'button',
+              'aria-pressed': (mode === 'dark') === darkAppearance,
+              onClick: () => { if (typeof props.setAppearance === 'function') props.setAppearance(mode) },
+              style: pillStyle((mode === 'dark') === darkAppearance),
+            }, t(`mode.${mode}`)))),
+        ),
+        h('div', { style: S.row },
           h('span', { style: S.label }, t('preset')),
           h('div', { style: S.options }, PRESETS.map(id =>
             h('button', {
@@ -268,7 +283,7 @@ window.__ModuleLoader__.load({
             style: switchStyle(settings.motion),
           }, settings.motion ? t('on') : t('off')),
         ),
-        h('p', { style: S.status, 'aria-live': 'polite' }, t(darkAppearance ? 'status.dark' : 'status.local')),
+        h('p', { style: S.status, 'aria-live': 'polite' }, t('status.local')),
       )
     }
 
@@ -298,8 +313,6 @@ window.__ModuleLoader__.load({
         apply()
         persist()
       }
-      let onPresetLight = null
-      const presetLightTarget = 'frost'
       const adopt = (next) => {
         const normalized = normalize(next)
         if (JSON.stringify(normalized) === JSON.stringify(settings)) return
@@ -308,7 +321,6 @@ window.__ModuleLoader__.load({
         apply()
       }
       return {
-        setOnPresetLight(handler) { onPresetLight = handler },
         getSnapshot: () => snapshot,
         subscribe(listener) {
           listeners.add(listener)
@@ -324,16 +336,13 @@ window.__ModuleLoader__.load({
           clearAttributes()
         },
         setEnabled: value => { update({ enabled: Boolean(value) }) },
-        setPreset: value => {
-          update({ preset: value })
-          if (value === presetLightTarget && typeof onPresetLight === 'function') onPresetLight()
-        },
+        setPreset: value => { update({ preset: value }) },
         setVividness: value => { update({ vividness: value }) },
         setMotion: value => { update({ motion: Boolean(value) }) },
       }
     }
 
-    function buildFace(runtime) {
+    function buildFace(runtime, setAppearance) {
       return {
         getSnapshot: runtime.getSnapshot,
         subscribe: runtime.subscribe,
@@ -341,21 +350,22 @@ window.__ModuleLoader__.load({
         setPreset: runtime.setPreset,
         setVividness: runtime.setVividness,
         setMotion: runtime.setMotion,
+        setAppearance,
       }
     }
 
     function apply(ctx) {
       const runtime = createStore()
-      // Choosing the cool-bright Frost preset also asks the built-in Appearance
-      // setting for Light, so "霜白" reads bright instead of dark. Manual
-      // Appearance changes afterwards are respected: this only runs on click.
-      runtime.setOnPresetLight(() => {
+      // The row owns the Light/Dark choice and writes it through DSH's own
+      // Appearance service, so the two theme sets stay in sync with the rest of
+      // the app instead of duplicating an appearance flag.
+      const setAppearance = (mode) => {
         try {
-          if (typeof ctx.theme?.setTheme === 'function') ctx.theme.setTheme('light')
+          if (mode === 'light' || mode === 'dark') ctx.theme?.setTheme?.(mode)
         } catch {
           // keep the material change even if the appearance service is absent
         }
-      })
+      }
       const t = ctx.locale.bind(NS)
       ctx.effect(() => {
         const style = document.createElement('style')
@@ -388,7 +398,7 @@ window.__ModuleLoader__.load({
         id: 'air-glass',
         order: 11,
         locale: NS,
-        inject: () => buildFace(runtime),
+        inject: () => buildFace(runtime, setAppearance),
       }, SettingsRow))
     }
 
