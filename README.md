@@ -10,7 +10,9 @@ sessions, settings or agent behaviour.
 Not affiliated with Apple. Only the design language is borrowed; all artwork in
 this repository is original.
 
-![Preview](docs/preview.png)
+![Air Glass on the DSH home screen: air preset on the left, frost preset on the right](docs/preview.png)
+
+Screenshots are real UI captures from an isolated demo instance (no user sessions or workspaces).
 
 ---
 

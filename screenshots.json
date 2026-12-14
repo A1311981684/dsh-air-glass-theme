@@ -1,1 +1,6 @@
-["docs/preview.png"]
+[
+  "docs/screens/home-air.png",
+  "docs/screens/settings-air.png",
+  "docs/screens/home-frost.png",
+  "docs/screens/settings-frost.png"
+]
