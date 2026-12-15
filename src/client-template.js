@@ -16,17 +16,24 @@ window.__ModuleLoader__.load({
 
     const NS = 'settings.air-glass'
     const STORAGE_KEY = 'dsh-air-glass.settings.v1'
-    const LIGHT_PRESETS = ['air', 'frost', 'plain']
-    const DARK_PRESETS = ['ink', 'mist', 'grove']
-    const PRESETS = [...LIGHT_PRESETS, ...DARK_PRESETS]
-    const TINTS = ['jade', 'blue', 'apricot', 'lilac', 'graphite']
+    const STYLES = ['air', 'frost', 'solid']
+    const TINTS = ['original', 'pine', 'blue', 'apricot', 'lilac', 'graphite']
     const VIVIDNESS = ['subtle', 'normal', 'vivid']
+    // The old model stored one of six presets: air/frost/plain were styles,
+    // ink/mist/grove were hue-carrying dark presets. A dark preset maps onto
+    // Air + a tint; a tint the user picked explicitly is kept over that default.
+    const LEGACY_PRESET = {
+      air: { style: 'air', tint: 'original' },
+      frost: { style: 'frost', tint: 'original' },
+      plain: { style: 'solid', tint: 'original' },
+      ink: { style: 'air', tint: 'original' },
+      mist: { style: 'air', tint: 'blue' },
+      grove: { style: 'air', tint: 'pine' },
+    }
     const DEFAULT_SETTINGS = Object.freeze({
       enabled: true,
-      preset: 'air',
-      lightPreset: 'air',
-      darkPreset: 'ink',
-      tint: 'jade',
+      style: 'air',
+      tint: 'original',
       vividness: 'normal',
       motion: true,
     })
@@ -34,58 +41,58 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: '空气玻璃',
-      description: '半透明玻璃面板、空气底色与墨色主操作。空气、霜白、素白是明亮主题；墨夜、深雾、暮林是暗黑主题。选预设会自动切到对应的明亮或暗黑外观；色调换空气、玻璃和强调色的色系；浓度只改材质厚薄。关闭后恢复 DSH 原样。',
+      description: '半透明玻璃与空气底色。风格：空气有渐变底和 34px 玻璃，霜白是 16px 薄玻璃与冷白纸，纯色无渐变、无模糊。明暗在这里直接选，会同步上方「外观」；色调叠加在风格上，原色保留风格自身配色，松绿、雾蓝、暖杏、藕紫、石墨统一纸面、空气和强调色。浓度只改材质厚薄。关闭后恢复 DSH 原样。',
       enabled: '主题总开关',
-      'presets.light': '明亮',
-      'presets.dark': '暗黑',
-      vividness: '浓度',
-      motion: '动效',
-      on: '开',
-      off: '关',
-      'preset.air': '空气',
-      'preset.frost': '霜白',
-      'preset.plain': '素白',
-      'preset.ink': '墨夜',
-      'preset.mist': '深雾',
-      'preset.grove': '暮林',
+      style: '风格',
+      'style.air': '空气',
+      'style.frost': '霜白',
+      'style.solid': '纯色',
+      appearance: '明暗',
+      'appearance.light': '明亮',
+      'appearance.dark': '暗黑',
       tint: '色调',
-      'tint.jade': '青绿',
+      'tint.original': '原色',
+      'tint.pine': '松绿',
       'tint.blue': '雾蓝',
       'tint.apricot': '暖杏',
       'tint.lilac': '藕紫',
       'tint.graphite': '石墨',
+      vividness: '浓度',
+      motion: '动效',
+      on: '开',
+      off: '关',
       'vividness.subtle': '淡',
       'vividness.normal': '中',
       'vividness.vivid': '浓',
-      'status.local': '选明亮预设会切到浅色外观，选暗黑预设会切到深色外观；设置保存在本机浏览器',
+      'status.local': '明暗会同步到上方「外观」设置；其余选项保存在本机浏览器',
     }
 
     const EN = {
       title: 'Air Glass',
-      description: 'Translucent glass panels, a pale air backdrop and ink primary actions. Air, Frost and Plain are the light sets; Ink Night, Deep Mist and Dusk Grove are the dark sets. Picking a preset also switches the app to the matching light or dark appearance; tint recolours the air, glass and accent; strength only changes material thickness. Turning it off restores DSH.',
+      description: 'Translucent glass on an air backdrop. Styles: Air (gradient field + 34px glass), Frost (16px thin glass, cool paper), Solid (no gradient, no blur). Light or dark is chosen here and synced to Appearance above; tints layer on the style — Original keeps each style\'s own colours, while Pine, Mist Blue, Apricot, Lilac and Graphite unify the paper, air and accent hues. Strength changes material thickness only. Turning it off restores DSH.',
       enabled: 'Theme switch',
-      'presets.light': 'Light',
-      'presets.dark': 'Dark',
-      vividness: 'Strength',
-      motion: 'Motion',
-      on: 'On',
-      off: 'Off',
-      'preset.air': 'Air',
-      'preset.frost': 'Frost',
-      'preset.plain': 'Plain',
-      'preset.ink': 'Ink Night',
-      'preset.mist': 'Deep Mist',
-      'preset.grove': 'Dusk Grove',
+      style: 'Style',
+      'style.air': 'Air',
+      'style.frost': 'Frost',
+      'style.solid': 'Solid',
+      appearance: 'Light / dark',
+      'appearance.light': 'Light',
+      'appearance.dark': 'Dark',
       tint: 'Tint',
-      'tint.jade': 'Jade',
+      'tint.original': 'Original',
+      'tint.pine': 'Pine',
       'tint.blue': 'Mist Blue',
       'tint.apricot': 'Apricot',
       'tint.lilac': 'Lilac',
       'tint.graphite': 'Graphite',
+      vividness: 'Strength',
+      motion: 'Motion',
+      on: 'On',
+      off: 'Off',
       'vividness.subtle': 'Subtle',
       'vividness.normal': 'Normal',
       'vividness.vivid': 'Vivid',
-      'status.local': 'Light presets switch to the light appearance, dark presets to the dark one; the choice is saved in this browser',
+      'status.local': 'Light / dark syncs to the Appearance setting above; the rest is saved in this browser',
     }
 
     const S = {
@@ -165,15 +172,28 @@ window.__ModuleLoader__.load({
       const next = { ...DEFAULT_SETTINGS }
       if (input === null || typeof input !== 'object') return Object.freeze(next)
       if (typeof input.enabled === 'boolean') next.enabled = input.enabled
-      if (LIGHT_PRESETS.includes(input.lightPreset)) next.lightPreset = input.lightPreset
-      if (DARK_PRESETS.includes(input.darkPreset)) next.darkPreset = input.darkPreset
-      // v1 stored one preset and no sets: fold it into the matching set.
-      if (LIGHT_PRESETS.includes(input.preset)) next.lightPreset = input.preset
-      if (DARK_PRESETS.includes(input.preset)) next.darkPreset = input.preset
-      next.preset = PRESETS.includes(input.preset)
-        ? input.preset
-        : (next.lightPreset ?? DEFAULT_SETTINGS.lightPreset)
-      if (TINTS.includes(input.tint)) next.tint = input.tint
+      // New-model data always carries a style; once it does, legacy fields are
+      // ignored so reloading never re-runs the old-preset mapping.
+      const hasStyle = STYLES.includes(input.style)
+      if (hasStyle) next.style = input.style
+      let tint = null
+      if (input.tint === 'jade') tint = 'original'
+      else if (TINTS.includes(input.tint)) tint = input.tint
+      if (hasStyle) {
+        if (tint !== null) next.tint = tint
+      } else {
+        // Legacy model: one preset per mode, plus a tint layered on it.
+        const mapped = LEGACY_PRESET[input.preset]
+        if (mapped !== undefined) {
+          next.style = mapped.style
+          // An explicitly chosen legacy tint survives; the default jade (or a
+          // missing tint) lets a dark preset bring its own hue: mist -> blue,
+          // grove -> pine.
+          next.tint = (tint !== null && tint !== 'original') ? tint : mapped.tint
+        } else if (tint !== null) {
+          next.tint = tint
+        }
+      }
       if (VIVIDNESS.includes(input.vividness)) next.vividness = input.vividness
       if (typeof input.motion === 'boolean') next.motion = input.motion
       return Object.freeze(next)
@@ -202,7 +222,7 @@ window.__ModuleLoader__.load({
       return payload !== null && typeof payload === 'object' ? payload.settings : undefined
     }
 
-    const ATTRIBUTES = ['data-dsh-air-glass', 'data-ag-preset', 'data-ag-tint', 'data-ag-vivid', 'data-ag-motion']
+    const ATTRIBUTES = ['data-dsh-air-glass', 'data-ag-style', 'data-ag-tint', 'data-ag-vivid', 'data-ag-motion']
 
     function applyAttributes(settings) {
       const root = document.documentElement
@@ -211,7 +231,7 @@ window.__ModuleLoader__.load({
         return
       }
       root.setAttribute('data-dsh-air-glass', '')
-      root.setAttribute('data-ag-preset', settings.preset)
+      root.setAttribute('data-ag-style', settings.style)
       root.setAttribute('data-ag-tint', settings.tint)
       root.setAttribute('data-ag-vivid', settings.vividness)
       root.setAttribute('data-ag-motion', settings.motion ? 'on' : 'off')
@@ -220,6 +240,19 @@ window.__ModuleLoader__.load({
     function clearAttributes() {
       const root = document.documentElement
       for (const name of ATTRIBUTES) root.removeAttribute(name)
+    }
+
+    function useDarkAppearance() {
+      const read = () => (document.body === null ? false : document.body.hasAttribute('data-ds-dark-theme'))
+      const [dark, setDark] = React.useState(read)
+      React.useEffect(() => {
+        const body = document.body
+        if (body === null) return undefined
+        const observer = new MutationObserver(() => { setDark(read()) })
+        observer.observe(body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] })
+        return () => { observer.disconnect() }
+      }, [])
+      return dark
     }
 
     function useSnapshot(subscribe, getSnapshot) {
@@ -242,6 +275,7 @@ window.__ModuleLoader__.load({
     function SettingsRow(props) {
       const snapshot = useSnapshot(props.subscribe, props.getSnapshot)
       const settings = snapshot.settings
+      const darkAppearance = useDarkAppearance()
       const t = props.t
       return h('div', { style: S.root },
         h('div', { style: S.head },
@@ -260,26 +294,26 @@ window.__ModuleLoader__.load({
           }, settings.enabled ? t('on') : t('off')),
         ),
         h('div', { style: S.row },
-          h('span', { style: S.label }, t('presets.light')),
-          h('div', { style: S.options }, LIGHT_PRESETS.map(id =>
+          h('span', { style: S.label }, t('style')),
+          h('div', { style: S.options }, STYLES.map(id =>
             h('button', {
               key: id,
               type: 'button',
-              'aria-pressed': settings.preset === id,
-              onClick: () => { props.setPreset(id) },
-              style: pillStyle(settings.preset === id),
-            }, t(`preset.${id}`)))),
+              'aria-pressed': settings.style === id,
+              onClick: () => { props.setStyle(id) },
+              style: pillStyle(settings.style === id),
+            }, t(`style.${id}`)))),
         ),
         h('div', { style: S.row },
-          h('span', { style: S.label }, t('presets.dark')),
-          h('div', { style: S.options }, DARK_PRESETS.map(id =>
+          h('span', { style: S.label }, t('appearance')),
+          h('div', { style: S.options }, ['light', 'dark'].map(mode =>
             h('button', {
-              key: id,
+              key: mode,
               type: 'button',
-              'aria-pressed': settings.preset === id,
-              onClick: () => { props.setPreset(id) },
-              style: pillStyle(settings.preset === id),
-            }, t(`preset.${id}`)))),
+              'aria-pressed': (mode === 'dark') === darkAppearance,
+              onClick: () => { if (typeof props.setAppearance === 'function') props.setAppearance(mode) },
+              style: pillStyle((mode === 'dark') === darkAppearance),
+            }, t(`appearance.${mode}`)))),
         ),
         h('div', { style: S.row },
           h('span', { style: S.label }, t('tint')),
@@ -318,10 +352,9 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function createStore(onMode) {
+    function createStore() {
       let settings = normalize(readBoot() ?? readStored())
       let snapshot = Object.freeze({ settings })
-      let observer = null
       const listeners = new Set()
       const publish = () => {
         snapshot = Object.freeze({ settings })
@@ -352,22 +385,6 @@ window.__ModuleLoader__.load({
         publish()
         apply()
       }
-      // The preset is the source of truth for the light/dark set: touching
-      // DSH's Appearance elsewhere picks that set's remembered preset again.
-      const syncPresetToAppearance = () => {
-        const dark = document.body !== null && document.body.hasAttribute('data-ds-dark-theme')
-        const wanted = dark ? settings.darkPreset : settings.lightPreset
-        if (settings.preset === wanted) return
-        settings = normalize({ ...settings, preset: wanted })
-        publish()
-        apply()
-        persist()
-      }
-      const setPreset = (value) => {
-        const dark = DARK_PRESETS.includes(value)
-        update(dark ? { preset: value, darkPreset: value } : { preset: value, lightPreset: value })
-        if (typeof onMode === 'function') onMode(dark ? 'dark' : 'light')
-      }
       return {
         getSnapshot: () => snapshot,
         subscribe(listener) {
@@ -377,35 +394,30 @@ window.__ModuleLoader__.load({
         refresh: publish,
         adopt,
         start() {
-          syncPresetToAppearance()
           apply()
-          if (typeof MutationObserver === 'function' && document.body !== null) {
-            observer = new MutationObserver(() => { syncPresetToAppearance() })
-            observer.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] })
-          }
         },
         dispose() {
-          if (observer !== null) { observer.disconnect(); observer = null }
           listeners.clear()
           clearAttributes()
         },
         setEnabled: value => { update({ enabled: Boolean(value) }) },
-        setPreset,
+        setStyle: value => { update({ style: value }) },
         setTint: value => { update({ tint: value }) },
         setVividness: value => { update({ vividness: value }) },
         setMotion: value => { update({ motion: Boolean(value) }) },
       }
     }
 
-    function buildFace(runtime) {
+    function buildFace(runtime, setAppearance) {
       return {
         getSnapshot: runtime.getSnapshot,
         subscribe: runtime.subscribe,
         setEnabled: runtime.setEnabled,
-        setPreset: runtime.setPreset,
+        setStyle: runtime.setStyle,
         setTint: runtime.setTint,
         setVividness: runtime.setVividness,
         setMotion: runtime.setMotion,
+        setAppearance,
       }
     }
 
@@ -513,13 +525,17 @@ window.__ModuleLoader__.load({
     }
 
     function apply(ctx) {
-      const runtime = createStore((mode) => {
+      const runtime = createStore()
+      // Light / dark is chosen explicitly in the row and written through DSH's
+      // own Appearance service, so the rest of the app follows; styles and tints
+      // never touch appearance.
+      const setAppearance = (mode) => {
         try {
-          ctx.theme?.setTheme?.(mode)
+          if (mode === 'light' || mode === 'dark') ctx.theme?.setTheme?.(mode)
         } catch {
-          // keep the material change even if the appearance service is absent
+          // keep the theme usable even if the appearance service is absent
         }
-      })
+      }
       const t = ctx.locale.bind(NS)
       ctx.effect(() => {
         const style = document.createElement('style')
@@ -553,7 +569,7 @@ window.__ModuleLoader__.load({
         id: 'air-glass',
         order: 11,
         locale: NS,
-        inject: () => buildFace(runtime),
+        inject: () => buildFace(runtime, setAppearance),
       }, SettingsRow))
     }
 

@@ -48,37 +48,40 @@ them.
 
 ## Settings
 
-- **Light presets** — Air (neutral mesh), Frost (cooler icy field, cool paper,
-  cool glass, lighter shadows), Plain (no gradients, no blur, near-solid
-  surfaces).
-- **Dark presets** — Ink Night (neutral obsidian), Deep Mist (cool blue-grey,
-  lifted charcoal), Dusk Grove (green-black). Each has its own paper, glass and
-  air-field tints instead of sharing one inverted palette.
-- The preset is the source of truth for light or dark: choosing one also sets
-  DSH's Appearance, and changing Appearance elsewhere re-selects the remembered
-  preset of that set.
-- **Tint** — Jade (default), Mist Blue, Apricot, Lilac, Graphite. A tint is a
-  hue family layered over any preset: it recolours the paper (main plinth and
-  air base), air gradients, glass tint, hero glow, text selection, focus ring,
-  links and live accents, while the preset keeps the material (alpha, blur,
-  shadows, glass depth). Semantic colours — success, warning, error, code diff,
-  syntax — keep their conventional hues so the tint never changes what a state
-  means. With Jade the presets keep their own paper and air hues; the other
-  tints unify the hue family across the main area and the chrome.
-- **Strength** — Subtle / Normal / Vivid: silver thin glass ↔ neutral ↔ icy thick
-  glass with deeper air and stronger shadows.
+- **Style** — the material truth, with a light and a dark form each:
+  Air (neutral mesh, 34px glass, glow), Frost (cool paper, 16px thin glass,
+  lighter shadows), Solid (no gradients, no blur, near-solid surfaces).
+- **Light / dark** — chosen explicitly in the row. It writes DSH's Appearance and
+  the selection follows changes made in the built-in Appearance control; styles
+  and tints never touch appearance.
+- **Tint** — Original (default), Pine, Mist Blue, Apricot, Lilac, Graphite. A
+  tint is purely a hue family layered over any style: it recolours the paper
+  (main plinth and air base), air gradients, glass tint, hero glow, text
+  selection, focus ring, links and live accents, while the style keeps the
+  material (alpha, blur, shadows, glass depth, air intensity). Semantic colours
+  — success, warning, error, code diff, syntax — keep their conventional hues so
+  the tint never changes what a state means. With Original every style keeps its
+  own paper and air hues; the other tints unify the hue family across the main
+  area and the chrome.
+- **Strength** — Subtle / Normal / Vivid: thin glass ↔ neutral ↔ thick glass with
+  deeper air and stronger shadows.
 - **Motion** — a 140ms colour fade on control surfaces; primary actions keep a
   small lift. Off removes all transitions and hover movement.
 
-Preset and strength are applied as `data-ag-preset` / `data-ag-vivid` attributes
-on `<html>` and feed a set of `--ag-*` material variables. Surfaces in the shell,
+The earlier six-preset model mixed hue into the dark presets (Ink Night, Deep
+Mist, Dusk Grove), which collided with the tint axis. It now maps to Dark + Air +
+Original / Mist Blue / Pine; the dark styles also exist for Frost and Solid.
+
+Style, tint and strength are applied as `data-ag-style` / `data-ag-tint` /
+`data-ag-vivid` attributes on `<html>` and feed a set of `--ag-*` material
+variables. Surfaces in the shell,
 dialogs, menus and floating windows derive from `--ag-panel-rgb` /
 `--ag-glass-rgb`, so the whole product changes tone together. Inverted ink
 surfaces (toasts, tooltips, hovercards) intentionally stay ink.
 
 An early iteration only changed the opacity/blur of the white glass. On a
 near-white empty screen that moved fewer than 6% of pixels by a visible amount —
-Frost looked identical to Air. Presets and strength therefore change the
+Frost looked identical to Air. Styles, tints and strength therefore change the
 large-area tone first (paper and glass tint, air field colour) and leave opacity
 and blur as secondary cues.
 

@@ -918,15 +918,17 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   10. Material presets and strength (Settings → General → Air Glass)
+   10. Styles and strength (Settings → General → Air Glass)
 
-   Presets change the large-area tone first — air field color and glass tint —
-   then the material truth (alpha, blur, shadow). Strength scales glass alpha,
-   blur radius and air-field intensity, so preset × strength compose instead of
-   overwriting each other. On a near-white empty screen an alpha-only change is
-   invisible, which is why the tone shift carries the difference.
+   A style is the material truth: Air (gradient air field + 34px glass + glow),
+   Frost (cool paper + 16px thin glass + lighter shadows), Solid (no gradient,
+   no blur, near-solid surfaces). Each style has a light and a dark form, and
+   strength scales glass alpha, blur radius and air-field intensity, so
+   style × strength compose instead of overwriting each other. Light and dark
+   are chosen separately (writing DSH's Appearance); the style's light/dark
+   blocks are picked by body[data-ds-dark-theme].
    --------------------------------------------------------------------------- */
-html[data-ag-preset='frost'] body {
+html[data-ag-style='frost'] body {
   --ag-glass-a1: 0.72;
   --ag-glass-a2: 0.8;
   --ag-glass-a3: 0.88;
@@ -948,7 +950,29 @@ html[data-ag-preset='frost'] body {
   --ag-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
 }
 
-html[data-ag-preset='plain'] body {
+html[data-ag-style='frost'] body[data-ds-dark-theme] {
+  --ag-glass-a1: 0.62;
+  --ag-glass-a2: 0.7;
+  --ag-glass-a3: 0.8;
+  --ag-panel-a: 0.96;
+  --ag-sheet-a: 0.985;
+  --ag-blur-base: 16px;
+  --ag-panel-rgb: 26 30 38;
+  --ag-glass-rgb: 42 50 64;
+  --ag-air-base: #0b1017;
+  --ag-air-rgb1: 22 34 50;
+  --ag-air-rgb2: 30 30 30;
+  --ag-air-rgb3: 14 34 34;
+  --ag-air-a1: 0.95;
+  --ag-air-a2: 0.85;
+  --ag-air-a3: 0.9;
+  --ag-hairline: 0 0 0 0.5px rgba(160, 190, 220, 0.14);
+  --ag-shadow-panel: 0 18px 44px -26px rgba(0, 0, 0, 0.55), 0 2px 10px -6px rgba(0, 0, 0, 0.3);
+  --ag-shadow-glass: 0 22px 52px -30px rgba(0, 0, 0, 0.6), 0 4px 14px -10px rgba(0, 0, 0, 0.4);
+  --ag-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+html[data-ag-style='solid'] body {
   --ag-glass-a1: 0.94;
   --ag-glass-a2: 0.96;
   --ag-glass-a3: 0.98;
@@ -965,9 +989,26 @@ html[data-ag-preset='plain'] body {
   --ag-shadow-glass: 0 0 0 0.5px rgba(17, 17, 20, 0.08);
 }
 
-/* Dark sets: Ink Night (neutral obsidian), Deep Mist (cool blue-grey),
-   Dusk Grove (green-black). Each only ever renders with the dark appearance. */
-html[data-ag-preset='ink'] body[data-ds-dark-theme] {
+html[data-ag-style='solid'] body[data-ds-dark-theme] {
+  --ag-glass-a1: 0.94;
+  --ag-glass-a2: 0.96;
+  --ag-glass-a3: 0.98;
+  --ag-panel-a: 0.985;
+  --ag-sheet-a: 0.995;
+  --ag-blur-base: 0px;
+  --ag-glass-rgb: 38 38 45;
+  --ag-air-base: #141418;
+  --ag-air-a1: 0;
+  --ag-air-a2: 0;
+  --ag-air-a3: 0;
+  --ag-hairline: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --ag-shadow-panel: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --ag-shadow-glass: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+/* Air in dark: neutral obsidian (was Ink Night). Styles keep light/dark forms;
+   the dark forms also inherit the dark base tokens unless they override them. */
+html[data-ag-style='air'] body[data-ds-dark-theme] {
   --ag-panel-rgb: 20 20 24;
   --ag-glass-rgb: 34 34 41;
   --ag-air-base: #0d0d11;
@@ -983,42 +1024,7 @@ html[data-ag-preset='ink'] body[data-ds-dark-theme] {
   --ag-sidebar-edge: rgba(255, 255, 255, 0.08);
 }
 
-html[data-ag-preset='mist'] body[data-ds-dark-theme] {
-  --ag-glass-a1: 0.5;
-  --ag-glass-a2: 0.57;
-  --ag-glass-a3: 0.72;
-  --ag-panel-rgb: 28 33 41;
-  --ag-glass-rgb: 46 55 68;
-  --ag-air-base: #0c1118;
-  --ag-air-rgb1: 24 40 58;
-  --ag-air-rgb2: 32 38 48;
-  --ag-air-rgb3: 18 44 46;
-  --ag-air-a1: 0.8;
-  --ag-air-a2: 0.62;
-  --ag-air-a3: 0.68;
-  --ag-hairline: 0 0 0 0.5px rgba(160, 190, 220, 0.12);
-  --ag-shadow-panel: 0 22px 52px -26px rgba(0, 0, 0, 0.66), 0 3px 12px -6px rgba(0, 0, 0, 0.36);
-  --ag-shadow-glass: 0 30px 70px -30px rgba(0, 0, 0, 0.76), 0 5px 18px -10px rgba(0, 0, 0, 0.46);
-  --ag-sidebar-edge: rgba(180, 205, 235, 0.14);
-}
-
-html[data-ag-preset='grove'] body[data-ds-dark-theme] {
-  --ag-panel-rgb: 24 30 27;
-  --ag-glass-rgb: 40 50 44;
-  --ag-air-base: #0b1210;
-  --ag-air-rgb1: 16 38 30;
-  --ag-air-rgb2: 30 38 26;
-  --ag-air-rgb3: 20 44 34;
-  --ag-air-a1: 0.82;
-  --ag-air-a2: 0.6;
-  --ag-air-a3: 0.72;
-  --ag-hairline: 0 0 0 0.5px rgba(170, 215, 190, 0.1);
-  --ag-shadow-panel: 0 22px 52px -26px rgba(0, 0, 0, 0.68), 0 3px 12px -6px rgba(0, 0, 0, 0.36);
-  --ag-shadow-glass: 0 30px 70px -30px rgba(0, 0, 0, 0.78), 0 5px 18px -10px rgba(0, 0, 0, 0.48);
-  --ag-sidebar-edge: rgba(170, 220, 195, 0.13);
-}
-
-html[data-ag-preset='plain'] [data-content-phase='hero'] {
+html[data-ag-style='solid'] [data-content-phase='hero'] {
   background-image: none !important;
 }
 
@@ -1057,13 +1063,13 @@ html[data-ag-vivid='vivid'] body[data-ds-dark-theme] {
 /* ---------------------------------------------------------------------------
    11. Colour tints (Settings → General → Air Glass → 色调)
 
-   A tint layers a hue family on top of the presets: it recolours the paper
-   (panel + air base), air gradients, glass and the accent/live colour while
-   presets keep their material (alpha, blur, shadows, glass depth). Jade is the
-   untouched default, so the light presets keep their white / frost paper and
-   the dark presets their own base; other tints unify the hue family across both
-   the main area and the chrome. Semantic states (success, diff, syntax) keep
-   their conventional colours.
+   A tint is purely a hue family layered on top of the styles: it recolours the
+   paper (panel + air base), air gradients, glass and the accent/live colour
+   while styles keep their material (alpha, blur, shadows, glass depth, air
+   intensity). Original (原色) is the untouched default, so every style keeps
+   its own paper and air hues; the other tints unify the hue family across the
+   main area and the chrome. Semantic states (success, diff, syntax) keep their
+   conventional colours.
    --------------------------------------------------------------------------- */
 html[data-ag-tint='blue'] body {
   --ag-accent-rgb: 44 99 176;
@@ -1081,12 +1087,39 @@ html[data-ag-tint='blue'] body[data-ds-dark-theme] {
   --ag-accent-rgb: 127 169 234;
   --ag-accent-2-rgb: 155 193 245;
   --ag-glow-rgb: 127 169 234;
-  --ag-air-base: #0b1017;
-  --ag-panel-rgb: 21 27 37;
-  --ag-air-rgb1: 22 38 60;
-  --ag-air-rgb2: 30 36 48;
-  --ag-air-rgb3: 18 42 52;
-  --ag-glass-rgb: 42 52 68;
+  /* Deep Mist's palette, so 暗黑 + 空气 + 雾蓝 matches the old 深雾 look */
+  --ag-air-base: #0c1118;
+  --ag-panel-rgb: 28 33 41;
+  --ag-air-rgb1: 24 40 58;
+  --ag-air-rgb2: 32 38 48;
+  --ag-air-rgb3: 18 44 46;
+  --ag-glass-rgb: 46 55 68;
+}
+
+/* Pine (松绿) carries the old Dusk Grove palette in dark and a leaf-green
+   version in light. */
+html[data-ag-tint='pine'] body {
+  --ag-accent-rgb: 46 122 72;
+  --ag-accent-2-rgb: 34 98 54;
+  --ag-glow-rgb: 228 240 230;
+  --ag-air-base: #eef4ef;
+  --ag-panel-rgb: 250 253 250;
+  --ag-air-rgb1: 200 224 206;
+  --ag-air-rgb2: 232 235 222;
+  --ag-air-rgb3: 196 226 206;
+  --ag-glass-rgb: 243 249 244;
+}
+
+html[data-ag-tint='pine'] body[data-ds-dark-theme] {
+  --ag-accent-rgb: 118 200 140;
+  --ag-accent-2-rgb: 150 220 168;
+  --ag-glow-rgb: 118 200 140;
+  --ag-air-base: #0b1210;
+  --ag-panel-rgb: 24 30 27;
+  --ag-air-rgb1: 16 38 30;
+  --ag-air-rgb2: 30 38 26;
+  --ag-air-rgb3: 20 44 34;
+  --ag-glass-rgb: 40 50 44;
 }
 
 html[data-ag-tint='apricot'] body {

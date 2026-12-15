@@ -56,30 +56,37 @@ After installing, refresh the DSH page once.
 | Option | Values | What it does |
 | --- | --- | --- |
 | Theme switch | On / Off | Off restores stock DSH; the stylesheet stays loaded but matches nothing |
-| Light presets | Air / Frost / Plain | The three bright sets. Picking one switches DSH to the light appearance |
-| Dark presets | Ink Night / Deep Mist / Dusk Grove | The three dark sets: neutral obsidian, cool blue-grey, green-black. Picking one switches DSH to the dark appearance |
-| Tint | Jade / Mist Blue / Apricot / Lilac / Graphite | Hue family layered over any preset: recolours the paper (main plinth + air base), air gradients, glass, glow, selection, links and live accents; semantic success/error/diff colours stay conventional |
-| Strength | Subtle / Normal / Vivid | Material temperature and thickness: silver thin glass ↔ neutral ↔ icy thick glass, stronger shadows |
+| Style | Air / Frost / Solid | Material: Air = gradient air field + 34px glass + glow; Frost = 16px thin glass, cool paper, lighter shadows; Solid = no gradient, no blur, near-solid surfaces. Each style has a light and a dark form |
+| Light / dark | Light / Dark | Explicit choice; writes DSH's Appearance, and follows changes made there |
+| Tint | Original / Pine / Mist Blue / Apricot / Lilac / Graphite | Hue family layered on any style. Original keeps each style's own paper and air hues; the others recolour paper (main plinth + air base), air gradients, glass, glow, selection, links and live accents. Semantic success/error/diff colours stay conventional |
+| Strength | Subtle / Normal / Vivid | Material thickness: thin glass ↔ neutral ↔ thick glass with stronger shadows |
 | Motion | On / Off | Off removes transitions, hover lifts and animations; layout unchanged |
 
-Tint is independent of the light/dark preset: pick 墨夜 (or any preset) with 雾蓝, 暖杏 or 藕紫 and the whole atmosphere follows — in light mode the main plinth turns cool / warm / lilac instead of staying pure white. The default Jade keeps each preset's own paper and air hues.
+Style, light/dark, tint and strength are independent: `Dark + Frost + Mist Blue`,
+`Light + Solid + Pine` and so on all work. Tints also recolour the main plinth in
+light mode, so the big paper area turns cool / warm / lilac instead of staying
+pure white.
+
+The old preset model maps onto this as: `空气 / 霜白 / 素白` → `Air / Frost / Solid`
+with Original; `墨夜` → `Dark + Air + Original`; `深雾` → `Dark + Air + Mist Blue`;
+`暮林` → `Dark + Air + Pine`. Stored settings migrate automatically: a tint you
+picked explicitly is kept, and a dark preset left on the default tint becomes
+its own hue (mist → Mist Blue, grove → Pine).
 
 The sidebar's bottom fade is scroll-aware: it stays while more content is below,
 weakens over the last ~96px, and disappears at the bottom (or when the list does
 not overflow).
 
-Presets and strength also reach dialogs, menus, confirmations and floating
-windows. Picking a preset switches DSH's **Appearance** to that set's light or
-dark; changing Appearance elsewhere re-selects the last preset you used in that
-set, so the two sides never disagree. Material choices are saved in this
-browser.
+Styles, tints and strength also reach dialogs, menus, confirmations and floating
+windows. The light/dark choice is saved in DSH's Appearance setting; style, tint,
+strength and motion are saved in this browser.
 
 Do not run this alongside another full-shell theme.
 
 ## How it is built
 
 - `src/theme.css` — the only stylesheet source: design tokens (light/dark),
-  shell layout, glass materials, presets, motion.
+  shell layout, glass materials, styles, tints, motion.
 - `tools/build.mjs` — inlines the stylesheet into `client.js` and raises every
   selector one specificity step with an `html[data-dsh-air-glass]` prefix (DSH
   mounts its theme/component sheets after client plugins, so equal-specificity
