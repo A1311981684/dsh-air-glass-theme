@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Air Glass",
-    "description": "An Apple-inspired interface language for the DSH web UI: a pale air gradient, frosted glass navigation, white content plinths with concentric corners and a top-lit rim, ink primary actions and one jade accent for live data. Air, Frost and Plain are the three light sets; Ink Night, Deep Mist and Dusk Grove are the three dark sets. Picking a preset also switches the app to the matching light or dark appearance, and changing Appearance elsewhere returns to the last preset used in that set. Strength and motion can be tuned; the choice is saved in this browser. You can also disable it from the Plugins page. Do not run it alongside another full-shell theme. Only the interface skin changes; sessions, settings and agent behavior stay the same.",
+    "description": "An Apple-inspired interface language for the DSH web UI: a pale air gradient, frosted glass navigation, white content plinths with concentric corners and a top-lit rim, ink primary actions and one accent for live data. Air, Frost and Plain are the three light sets; Ink Night, Deep Mist and Dusk Grove are the three dark sets. Picking a preset also switches the app to the matching light or dark appearance, and changing Appearance elsewhere returns to the last preset used in that set. Tint offers Jade, Mist Blue, Apricot, Lilac and Graphite, recolouring the air, glass, glow, selection and live accents; strength and motion can be tuned and the choice is saved in this browser. You can also disable it from the Plugins page. Do not run it alongside another full-shell theme. Only the interface skin changes; sessions, settings and agent behavior stay the same.",
     "detail": "docs/DETAIL.md"
   }
 }

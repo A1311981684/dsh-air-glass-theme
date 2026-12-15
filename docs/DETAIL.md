@@ -1,7 +1,11 @@
-![Air — the default light set](screens/home-air.png)
+![Air — the default light preset with the Jade tint](screens/home-air.png)
 
-![Light and dark presets in Settings → General → Air Glass](screens/settings-light.png)
+![Presets and tints in Settings → General → Air Glass](screens/settings-light.png)
 
-![Ink Night — the neutral dark set](screens/home-ink.png)
+![Air with the Mist Blue tint](screens/home-light-blue.png)
 
-![Dusk Grove — the green-black dark set](screens/home-grove.png)
+![Air with the Apricot tint](screens/home-light-apricot.png)
+
+![Ink Night with the Mist Blue tint](screens/home-dark-blue.png)
+
+![Ink Night with the Apricot tint](screens/home-dark-apricot.png)

@@ -19,12 +19,14 @@ window.__ModuleLoader__.load({
     const LIGHT_PRESETS = ['air', 'frost', 'plain']
     const DARK_PRESETS = ['ink', 'mist', 'grove']
     const PRESETS = [...LIGHT_PRESETS, ...DARK_PRESETS]
+    const TINTS = ['jade', 'blue', 'apricot', 'lilac', 'graphite']
     const VIVIDNESS = ['subtle', 'normal', 'vivid']
     const DEFAULT_SETTINGS = Object.freeze({
       enabled: true,
       preset: 'air',
       lightPreset: 'air',
       darkPreset: 'ink',
+      tint: 'jade',
       vividness: 'normal',
       motion: true,
     })
@@ -32,7 +34,7 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       title: '空气玻璃',
-      description: '半透明玻璃面板、空气底色与墨色主操作。空气、霜白、素白是明亮主题；墨夜、深雾、暮林是暗黑主题。选预设会自动切到对应的明亮或暗黑外观；浓度只改材质厚薄。关闭后恢复 DSH 原样。',
+      description: '半透明玻璃面板、空气底色与墨色主操作。空气、霜白、素白是明亮主题；墨夜、深雾、暮林是暗黑主题。选预设会自动切到对应的明亮或暗黑外观；色调换空气、玻璃和强调色的色系；浓度只改材质厚薄。关闭后恢复 DSH 原样。',
       enabled: '主题总开关',
       'presets.light': '明亮',
       'presets.dark': '暗黑',
@@ -46,6 +48,12 @@ window.__ModuleLoader__.load({
       'preset.ink': '墨夜',
       'preset.mist': '深雾',
       'preset.grove': '暮林',
+      tint: '色调',
+      'tint.jade': '青绿',
+      'tint.blue': '雾蓝',
+      'tint.apricot': '暖杏',
+      'tint.lilac': '藕紫',
+      'tint.graphite': '石墨',
       'vividness.subtle': '淡',
       'vividness.normal': '中',
       'vividness.vivid': '浓',
@@ -54,7 +62,7 @@ window.__ModuleLoader__.load({
 
     const EN = {
       title: 'Air Glass',
-      description: 'Translucent glass panels, a pale air backdrop and ink primary actions. Air, Frost and Plain are the light sets; Ink Night, Deep Mist and Dusk Grove are the dark sets. Picking a preset also switches the app to the matching light or dark appearance; strength only changes material thickness. Turning it off restores DSH.',
+      description: 'Translucent glass panels, a pale air backdrop and ink primary actions. Air, Frost and Plain are the light sets; Ink Night, Deep Mist and Dusk Grove are the dark sets. Picking a preset also switches the app to the matching light or dark appearance; tint recolours the air, glass and accent; strength only changes material thickness. Turning it off restores DSH.',
       enabled: 'Theme switch',
       'presets.light': 'Light',
       'presets.dark': 'Dark',
@@ -68,6 +76,12 @@ window.__ModuleLoader__.load({
       'preset.ink': 'Ink Night',
       'preset.mist': 'Deep Mist',
       'preset.grove': 'Dusk Grove',
+      tint: 'Tint',
+      'tint.jade': 'Jade',
+      'tint.blue': 'Mist Blue',
+      'tint.apricot': 'Apricot',
+      'tint.lilac': 'Lilac',
+      'tint.graphite': 'Graphite',
       'vividness.subtle': 'Subtle',
       'vividness.normal': 'Normal',
       'vividness.vivid': 'Vivid',
@@ -159,6 +173,7 @@ window.__ModuleLoader__.load({
       next.preset = PRESETS.includes(input.preset)
         ? input.preset
         : (next.lightPreset ?? DEFAULT_SETTINGS.lightPreset)
+      if (TINTS.includes(input.tint)) next.tint = input.tint
       if (VIVIDNESS.includes(input.vividness)) next.vividness = input.vividness
       if (typeof input.motion === 'boolean') next.motion = input.motion
       return Object.freeze(next)
@@ -187,7 +202,7 @@ window.__ModuleLoader__.load({
       return payload !== null && typeof payload === 'object' ? payload.settings : undefined
     }
 
-    const ATTRIBUTES = ['data-dsh-air-glass', 'data-ag-preset', 'data-ag-vivid', 'data-ag-motion']
+    const ATTRIBUTES = ['data-dsh-air-glass', 'data-ag-preset', 'data-ag-tint', 'data-ag-vivid', 'data-ag-motion']
 
     function applyAttributes(settings) {
       const root = document.documentElement
@@ -197,6 +212,7 @@ window.__ModuleLoader__.load({
       }
       root.setAttribute('data-dsh-air-glass', '')
       root.setAttribute('data-ag-preset', settings.preset)
+      root.setAttribute('data-ag-tint', settings.tint)
       root.setAttribute('data-ag-vivid', settings.vividness)
       root.setAttribute('data-ag-motion', settings.motion ? 'on' : 'off')
     }
@@ -264,6 +280,17 @@ window.__ModuleLoader__.load({
               onClick: () => { props.setPreset(id) },
               style: pillStyle(settings.preset === id),
             }, t(`preset.${id}`)))),
+        ),
+        h('div', { style: S.row },
+          h('span', { style: S.label }, t('tint')),
+          h('div', { style: S.options }, TINTS.map(id =>
+            h('button', {
+              key: id,
+              type: 'button',
+              'aria-pressed': settings.tint === id,
+              onClick: () => { props.setTint(id) },
+              style: pillStyle(settings.tint === id),
+            }, t(`tint.${id}`)))),
         ),
         h('div', { style: S.row },
           h('span', { style: S.label }, t('vividness')),
@@ -364,6 +391,7 @@ window.__ModuleLoader__.load({
         },
         setEnabled: value => { update({ enabled: Boolean(value) }) },
         setPreset,
+        setTint: value => { update({ tint: value }) },
         setVividness: value => { update({ vividness: value }) },
         setMotion: value => { update({ motion: Boolean(value) }) },
       }
@@ -375,6 +403,7 @@ window.__ModuleLoader__.load({
         subscribe: runtime.subscribe,
         setEnabled: runtime.setEnabled,
         setPreset: runtime.setPreset,
+        setTint: runtime.setTint,
         setVividness: runtime.setVividness,
         setMotion: runtime.setMotion,
       }

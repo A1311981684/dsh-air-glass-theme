@@ -1,7 +1,11 @@
-![空气——默认的明亮主题](screens/home-air.png)
+![空气——默认的明亮预设与青绿色调](screens/home-air.png)
 
-![设置 → 通用设置里的明亮 / 暗黑预设](screens/settings-light.png)
+![设置 → 通用设置里的预设与色调](screens/settings-light.png)
 
-![墨夜——中性暗黑主题](screens/home-ink.png)
+![空气 + 雾蓝色调](screens/home-light-blue.png)
 
-![暮林——深绿暗黑主题](screens/home-grove.png)
+![空气 + 暖杏色调](screens/home-light-apricot.png)
+
+![墨夜 + 雾蓝色调](screens/home-dark-blue.png)
+
+![墨夜 + 暖杏色调](screens/home-dark-apricot.png)
