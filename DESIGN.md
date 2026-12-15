@@ -94,6 +94,12 @@ and blur as secondary cues.
   `settings.general.item`. Disabling the plugin removes styles and attributes.
 - The client bundle is immutable-cached by DSH; bump `version` and re-install
   for every client-side change (see README).
+- Paired tokens are mapped by role, not collapsed to one colour: the question
+  card's recommendation badge pairs `--dsw-specific-sidebar-nav-item-active-accent`
+  (an accent-tinted pill) with `--dsw-alias-button-info-fill` (ink in light,
+  near-white in dark), so the two never become the same colour. The badge
+  follows the active tint (contrast ≥ 9.8:1 in dark, ≥ 14.8:1 in light across
+  all five tints).
 - The sidebar bottom fade is driven by a small runtime controller: the fade and
   its scroll area are paired as children of the same scroll region, opacity
   follows the remaining scroll distance (fully off at the bottom), and the

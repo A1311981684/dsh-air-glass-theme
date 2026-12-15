@@ -183,7 +183,7 @@ body {
   /* sidebar / composer chrome */
   --dsw-specific-sidebar-fill: #f6f7f9;
   --dsw-specific-sidebar-nav-item-active: rgba(17, 17, 20, 0.055);
-  --dsw-specific-sidebar-nav-item-active-accent: #111114;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(var(--ag-accent-rgb) / 0.14);
   --dsw-specific-sidebar-right-flash: #111114;
   --dsw-specific-input-major: rgba(255, 255, 255, 0.72);
   --dsw-specific-login-input: #f4f5f7;
@@ -400,7 +400,7 @@ body[data-ds-dark-theme] {
 
   --dsw-specific-sidebar-fill: color-mix(in srgb, rgb(var(--ag-glass-rgb)) 55%, var(--ag-air-base));
   --dsw-specific-sidebar-nav-item-active: rgba(255, 255, 255, 0.07);
-  --dsw-specific-sidebar-nav-item-active-accent: #f4f4f6;
+  --dsw-specific-sidebar-nav-item-active-accent: rgb(var(--ag-accent-rgb) / 0.24);
   --dsw-specific-sidebar-right-flash: #f4f4f6;
   --dsw-specific-input-major: rgba(30, 30, 36, 0.72);
   --dsw-specific-login-input: #202026;
