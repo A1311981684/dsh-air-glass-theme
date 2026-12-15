@@ -395,7 +395,7 @@ body[data-ds-dark-theme] {
   --dsw-alias-file-diff-deleted-gutter: #241712;
   --dsw-alias-file-diff-deleted-marker: #f0815a;
 
-  --dsw-specific-sidebar-fill: #17171b;
+  --dsw-specific-sidebar-fill: color-mix(in srgb, rgb(var(--ag-glass-rgb)) 55%, var(--ag-air-base));
   --dsw-specific-sidebar-nav-item-active: rgba(255, 255, 255, 0.07);
   --dsw-specific-sidebar-nav-item-active-accent: #f4f4f6;
   --dsw-specific-sidebar-right-flash: #f4f4f6;
@@ -571,6 +571,15 @@ body[data-ds-dark-theme] ::selection {
 
 [class*='_handle'] {
   background: transparent !important;
+}
+
+/* DSH's composer seat fades the transcript into the opaque page base; over the
+   plinth that reads as a black band at the bottom in dark themes. Fade into the
+   plinth tone instead, so the whole seat stays on the panel colour. */
+[class*='_composerSeat'] {
+  background: linear-gradient(180deg,
+    rgb(var(--ag-panel-rgb) / 0) 0px,
+    rgb(var(--ag-panel-rgb) / 0.96) 36px) !important;
 }
 
 /* page toolbars and tab strips paint the page base tone by default; keep the
