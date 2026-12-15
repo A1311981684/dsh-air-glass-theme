@@ -58,11 +58,11 @@ After installing, refresh the DSH page once.
 | Theme switch | On / Off | Off restores stock DSH; the stylesheet stays loaded but matches nothing |
 | Light presets | Air / Frost / Plain | The three bright sets. Picking one switches DSH to the light appearance |
 | Dark presets | Ink Night / Deep Mist / Dusk Grove | The three dark sets: neutral obsidian, cool blue-grey, green-black. Picking one switches DSH to the dark appearance |
-| Tint | Jade / Mist Blue / Apricot / Lilac / Graphite | Hue family layered over any preset: recolours the air gradients, glass, glow, selection, links and live accents; semantic success/error/diff colours stay conventional |
+| Tint | Jade / Mist Blue / Apricot / Lilac / Graphite | Hue family layered over any preset: recolours the paper (main plinth + air base), air gradients, glass, glow, selection, links and live accents; semantic success/error/diff colours stay conventional |
 | Strength | Subtle / Normal / Vivid | Material temperature and thickness: silver thin glass ↔ neutral ↔ icy thick glass, stronger shadows |
 | Motion | On / Off | Off removes transitions, hover lifts and animations; layout unchanged |
 
-Tint is independent of the light/dark preset: pick 墨夜 (or any preset) with 雾蓝, 暖杏 or 藕紫 and the whole atmosphere follows. The default Jade keeps each preset's own air hues.
+Tint is independent of the light/dark preset: pick 墨夜 (or any preset) with 雾蓝, 暖杏 or 藕紫 and the whole atmosphere follows — in light mode the main plinth turns cool / warm / lilac instead of staying pure white. The default Jade keeps each preset's own paper and air hues.
 
 The sidebar's bottom fade is scroll-aware: it stays while more content is below,
 weakens over the last ~96px, and disappears at the bottom (or when the list does

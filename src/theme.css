@@ -1057,15 +1057,20 @@ html[data-ag-vivid='vivid'] body[data-ds-dark-theme] {
 /* ---------------------------------------------------------------------------
    11. Colour tints (Settings → General → Air Glass → 色调)
 
-   A tint layers a hue family on top of the presets: it recolours the air
-   gradients, glass and the accent/live colour while presets keep the material
-   (alpha, blur, base tone, panel, shadows). Jade is the untouched default;
-   semantic states (success, diff, syntax) keep their conventional colours.
+   A tint layers a hue family on top of the presets: it recolours the paper
+   (panel + air base), air gradients, glass and the accent/live colour while
+   presets keep their material (alpha, blur, shadows, glass depth). Jade is the
+   untouched default, so the light presets keep their white / frost paper and
+   the dark presets their own base; other tints unify the hue family across both
+   the main area and the chrome. Semantic states (success, diff, syntax) keep
+   their conventional colours.
    --------------------------------------------------------------------------- */
 html[data-ag-tint='blue'] body {
   --ag-accent-rgb: 44 99 176;
   --ag-accent-2-rgb: 34 82 150;
   --ag-glow-rgb: 214 228 246;
+  --ag-air-base: #ecf1f8;
+  --ag-panel-rgb: 247 250 255;
   --ag-air-rgb1: 198 216 240;
   --ag-air-rgb2: 222 228 240;
   --ag-air-rgb3: 190 216 238;
@@ -1076,6 +1081,8 @@ html[data-ag-tint='blue'] body[data-ds-dark-theme] {
   --ag-accent-rgb: 127 169 234;
   --ag-accent-2-rgb: 155 193 245;
   --ag-glow-rgb: 127 169 234;
+  --ag-air-base: #0b1017;
+  --ag-panel-rgb: 21 27 37;
   --ag-air-rgb1: 22 38 60;
   --ag-air-rgb2: 30 36 48;
   --ag-air-rgb3: 18 42 52;
@@ -1086,6 +1093,8 @@ html[data-ag-tint='apricot'] body {
   --ag-accent-rgb: 178 96 40;
   --ag-accent-2-rgb: 150 78 28;
   --ag-glow-rgb: 247 232 218;
+  --ag-air-base: #f6f1ec;
+  --ag-panel-rgb: 255 250 243;
   --ag-air-rgb1: 242 226 210;
   --ag-air-rgb2: 246 228 210;
   --ag-air-rgb3: 240 220 202;
@@ -1096,6 +1105,8 @@ html[data-ag-tint='apricot'] body[data-ds-dark-theme] {
   --ag-accent-rgb: 232 160 104;
   --ag-accent-2-rgb: 244 186 138;
   --ag-glow-rgb: 232 160 104;
+  --ag-air-base: #110e0c;
+  --ag-panel-rgb: 29 26 22;
   --ag-air-rgb1: 44 34 26;
   --ag-air-rgb2: 46 36 28;
   --ag-air-rgb3: 42 32 24;
@@ -1106,6 +1117,8 @@ html[data-ag-tint='lilac'] body {
   --ag-accent-rgb: 106 78 168;
   --ag-accent-2-rgb: 86 60 146;
   --ag-glow-rgb: 236 228 246;
+  --ag-air-base: #f2eff8;
+  --ag-panel-rgb: 251 248 255;
   --ag-air-rgb1: 226 216 244;
   --ag-air-rgb2: 238 226 238;
   --ag-air-rgb3: 228 212 242;
@@ -1116,6 +1129,8 @@ html[data-ag-tint='lilac'] body[data-ds-dark-theme] {
   --ag-accent-rgb: 183 156 236;
   --ag-accent-2-rgb: 205 182 248;
   --ag-glow-rgb: 183 156 236;
+  --ag-air-base: #100e16;
+  --ag-panel-rgb: 25 23 35;
   --ag-air-rgb1: 34 28 52;
   --ag-air-rgb2: 40 30 44;
   --ag-air-rgb3: 34 28 50;
@@ -1126,6 +1141,8 @@ html[data-ag-tint='graphite'] body {
   --ag-accent-rgb: 78 84 94;
   --ag-accent-2-rgb: 60 66 76;
   --ag-glow-rgb: 232 234 238;
+  --ag-air-base: #f0f2f4;
+  --ag-panel-rgb: 248 249 251;
   --ag-air-rgb1: 220 224 230;
   --ag-air-rgb2: 234 232 228;
   --ag-air-rgb3: 216 224 228;
@@ -1136,6 +1153,8 @@ html[data-ag-tint='graphite'] body[data-ds-dark-theme] {
   --ag-accent-rgb: 168 174 184;
   --ag-accent-2-rgb: 196 202 212;
   --ag-glow-rgb: 168 174 184;
+  --ag-air-base: #0f1011;
+  --ag-panel-rgb: 23 24 26;
   --ag-air-rgb1: 32 36 42;
   --ag-air-rgb2: 36 36 38;
   --ag-air-rgb3: 28 36 38;

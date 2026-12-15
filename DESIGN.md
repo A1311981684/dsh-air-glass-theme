@@ -58,12 +58,13 @@ them.
   DSH's Appearance, and changing Appearance elsewhere re-selects the remembered
   preset of that set.
 - **Tint** — Jade (default), Mist Blue, Apricot, Lilac, Graphite. A tint is a
-  hue family layered over any preset: it recolours the air gradients, glass
-  tint, hero glow, text selection, focus ring, links and live accents, while the
-  preset keeps the material (alpha, blur, base tone, panel, shadows). Semantic
-  colours — success, warning, error, code diff, syntax — keep their conventional
-  hues so the tint never changes what a state means. With Jade the presets keep
-  their own air hues; the other tints unify the hue family.
+  hue family layered over any preset: it recolours the paper (main plinth and
+  air base), air gradients, glass tint, hero glow, text selection, focus ring,
+  links and live accents, while the preset keeps the material (alpha, blur,
+  shadows, glass depth). Semantic colours — success, warning, error, code diff,
+  syntax — keep their conventional hues so the tint never changes what a state
+  means. With Jade the presets keep their own paper and air hues; the other
+  tints unify the hue family across the main area and the chrome.
 - **Strength** — Subtle / Normal / Vivid: silver thin glass ↔ neutral ↔ icy thick
   glass with deeper air and stronger shadows.
 - **Motion** — a 140ms colour fade on control surfaces; primary actions keep a
