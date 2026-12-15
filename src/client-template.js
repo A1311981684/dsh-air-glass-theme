@@ -380,6 +380,109 @@ window.__ModuleLoader__.load({
       }
     }
 
+
+    /* -----------------------------------------------------------------------
+     * Sidebar bottom fade: DSH paints a static 24px gradient under the sidebar
+     * list. Keep it as a hint only when there is more to scroll: full while the
+     * list can scroll, weakening over the last 96px, gone at the very bottom
+     * (and when there is nothing to scroll). The scroll area and fade are paired
+     * as direct children of the same scroll region, and the binding is rebuilt if
+     * the whole sidebar is replaced. Style writes touch only the fade's inline
+     * opacity; the observers watch child lists, never attributes, so they cannot
+     * loop on that write.
+     * --------------------------------------------------------------------- */
+    const FADE_RANGE = 96
+    function wireSidebarFade() {
+      const className = (el) => (typeof el.className === 'string' ? el.className : '')
+      const hasClass = (el, name) => className(el).split(/\s+/).some((token) => token === name || token.endsWith('_' + name))
+      const findPair = () => {
+        const pairs = []
+        for (const col of document.querySelectorAll('[class*="_sidebarCol"]')) {
+          for (const region of col.querySelectorAll('[class*="_scrollRegion"]')) {
+            const area = [...region.children].find((el) => hasClass(el, 'scrollArea'))
+            const fade = [...region.children].find((el) => hasClass(el, 'scrollFade'))
+            if (area && fade) pairs.push({ region, area, fade })
+          }
+        }
+        return pairs.length === 1 ? pairs[0] : null
+      }
+      let bound = null
+      const unbind = () => {
+        if (bound === null) return
+        const { area, fade, cleanups } = bound
+        for (const cleanup of cleanups) {
+          try { cleanup() } catch { /* keep cleaning up */ }
+        }
+        try { fade.style.opacity = '' } catch { /* ignore */ }
+        bound = null
+      }
+      const bind = (pair) => {
+        const { area, fade } = pair
+        let lastOpacity = null
+        let raf = 0
+        const update = () => {
+          raf = 0
+          const remaining = Math.max(0, area.scrollHeight - area.scrollTop - area.clientHeight)
+          const k = remaining <= 0 ? 0 : (remaining >= FADE_RANGE ? 1 : remaining / FADE_RANGE)
+          const next = k === 0 ? '0' : (k >= 1 ? '' : String(Math.round(k * 100) / 100))
+          if (next === lastOpacity) return
+          lastOpacity = next
+          fade.style.opacity = next
+        }
+        const schedule = () => { if (raf === 0) raf = requestAnimationFrame(update) }
+        const cleanups = []
+        area.addEventListener('scroll', schedule, { passive: true })
+        cleanups.push(() => area.removeEventListener('scroll', schedule))
+        window.addEventListener('resize', schedule)
+        cleanups.push(() => window.removeEventListener('resize', schedule))
+        const resizeObserver = typeof ResizeObserver === 'function'
+          ? new ResizeObserver(schedule)
+          : null
+        const observed = new Set()
+        const watchSizes = () => {
+          if (resizeObserver === null) return
+          resizeObserver.observe(area)
+          for (const child of area.children) {
+            if (observed.has(child)) continue
+            observed.add(child)
+            resizeObserver.observe(child)
+          }
+        }
+        watchSizes()
+        cleanups.push(() => resizeObserver?.disconnect())
+        const mutationObserver = new MutationObserver(() => {
+          watchSizes()
+          schedule()
+        })
+        mutationObserver.observe(area, { childList: true, subtree: true })
+        cleanups.push(() => mutationObserver.disconnect())
+        cleanups.push(() => { if (raf !== 0) cancelAnimationFrame(raf) })
+        update()
+        bound = { ...pair, cleanups }
+      }
+      const ensure = () => {
+        if (bound !== null && bound.area.isConnected && bound.fade.isConnected && bound.region.isConnected) return
+        unbind()
+        const pair = findPair()
+        if (pair !== null) bind(pair)
+      }
+      let ensureRaf = 0
+      const scheduleEnsure = () => {
+        if (ensureRaf !== 0) return
+        ensureRaf = requestAnimationFrame(() => { ensureRaf = 0; ensure() })
+      }
+      // The app shell lives under body; a whole-sidebar swap or a collapse/expand
+      // replaces nodes that the bound observers can no longer see.
+      const shellObserver = new MutationObserver(scheduleEnsure)
+      shellObserver.observe(document.body, { childList: true, subtree: true })
+      ensure()
+      return () => {
+        shellObserver.disconnect()
+        if (ensureRaf !== 0) cancelAnimationFrame(ensureRaf)
+        unbind()
+      }
+    }
+
     function apply(ctx) {
       const runtime = createStore((mode) => {
         try {
@@ -415,6 +518,7 @@ window.__ModuleLoader__.load({
           runtime.dispose()
         }
       }, 'air-glass: material runtime')
+      ctx.effect(() => wireSidebarFade(), 'air-glass: sidebar scroll fade')
       ctx.slots.inject('settings.general.item', () => ctx.slots.register({
         name: 'settings.general.item',
         id: 'air-glass',

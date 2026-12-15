@@ -61,6 +61,10 @@ After installing, refresh the DSH page once.
 | Strength | Subtle / Normal / Vivid | Material temperature and thickness: silver thin glass ↔ neutral ↔ icy thick glass, stronger shadows |
 | Motion | On / Off | Off removes transitions, hover lifts and animations; layout unchanged |
 
+The sidebar's bottom fade is scroll-aware: it stays while more content is below,
+weakens over the last ~96px, and disappears at the bottom (or when the list does
+not overflow).
+
 Presets and strength also reach dialogs, menus, confirmations and floating
 windows. Picking a preset switches DSH's **Appearance** to that set's light or
 dark; changing Appearance elsewhere re-selects the last preset you used in that

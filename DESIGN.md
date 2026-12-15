@@ -87,6 +87,10 @@ and blur as secondary cues.
   `settings.general.item`. Disabling the plugin removes styles and attributes.
 - The client bundle is immutable-cached by DSH; bump `version` and re-install
   for every client-side change (see README).
+- The sidebar bottom fade is driven by a small runtime controller: the fade and
+  its scroll area are paired as children of the same scroll region, opacity
+  follows the remaining scroll distance (fully off at the bottom), and the
+  binding rebuilds when the sidebar is replaced or the content resizes.
 
 ## Known limitations
 
