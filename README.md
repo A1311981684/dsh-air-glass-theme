@@ -10,7 +10,7 @@ sessions, settings or agent behaviour.
 Not affiliated with Apple. Only the design language is borrowed; all artwork in
 this repository is original.
 
-![Air Glass on the DSH home screen: air preset on the left, frost preset on the right](docs/preview.png)
+![Air Glass on the DSH home screen: light + apricot on the left, dark + mist blue on the right](docs/preview.png)
 
 Screenshots are real UI captures from an isolated demo instance (no user sessions or workspaces).
 
@@ -18,7 +18,7 @@ Screenshots are real UI captures from an isolated demo instance (no user session
 
 ## Install
 
-Requires DSH `>=0.2.2-rc.5 <0.3.0`.
+Requires DSH `>=0.2.2-rc.5 <0.4.0`. Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.4.
 
 1. **Local / linked bundle**
 
@@ -86,7 +86,9 @@ Do not run this alongside another full-shell theme.
 ## How it is built
 
 - `src/theme.css` — the only stylesheet source: design tokens (light/dark),
-  shell layout, glass materials, styles, tints, motion.
+  shell layout, glass materials, styles, tints, motion. DSH 0.3.0's new
+  Appearance-card tokens (selected outline/wash) and settings grouping are
+  covered alongside the 0.2.x tokens.
 - `tools/build.mjs` — inlines the stylesheet into `client.js` and raises every
   selector one specificity step with an `html[data-dsh-air-glass]` prefix (DSH
   mounts its theme/component sheets after client plugins, so equal-specificity

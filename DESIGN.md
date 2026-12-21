@@ -114,7 +114,13 @@ and blur as secondary cues.
 - Settings are stored per browser.
 - Panel styling uses DSH's hash-suffixed class names (`_sidebarCol`,
   `_centerCol`, `_rightbarCol`, composer `_card`); a DSH major UI refactor can
-  require selector updates.
+  require selector updates. Tested against DSH 0.2.2-rc.5 and 0.3.0-rc.4; the
+  0.3.0 settings groups and Appearance cards (`--dsw-alias-appearance-selected-*`)
+  follow the ink-outline + tint-wash convention.
+- DSH 0.3.0 added sidebar glass/wash tokens (`--dsw-specific-sidebar-glass-*`,
+  `--dsw-specific-sidebar-wash-*`) that only apply on macOS; on Linux/Windows
+  the theme's own sidebar glass layers are used. The theme does not and cannot
+  reproduce macOS vibrancy.
 - One shell theme at a time: do not combine with another full-shell theme.
 - Scroll thumbs reach the ends of their tracks; the 26px panel corner can clip
   the very end by a couple of pixels. A larger track margin was tried and
