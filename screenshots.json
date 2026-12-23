@@ -1,10 +1,10 @@
 [
-  "docs/screens/home-air.png",
-  "docs/screens/settings-light.png",
-  "docs/screens/home-frost.png",
-  "docs/screens/home-solid.png",
-  "docs/screens/home-light-apricot.png",
-  "docs/screens/home-dark-blue.png",
-  "docs/screens/home-dark-pine.png",
-  "docs/screens/home-dark-frost.png"
+  "docs/screens/previews/frost-light-original.png",
+  "docs/screens/previews/air-light-original.png",
+  "docs/screens/previews/solid-light-original.png",
+  "docs/screens/previews/air-light-apricot.png",
+  "docs/screens/previews/frost-dark-original.png",
+  "docs/screens/previews/air-dark-blue.png",
+  "docs/screens/previews/air-dark-pine.png",
+  "docs/screens/settings-light.png"
 ]

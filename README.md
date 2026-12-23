@@ -10,9 +10,54 @@ sessions, settings or agent behaviour.
 Not affiliated with Apple. Only the design language is borrowed; all artwork in
 this repository is original.
 
-![Air Glass on the DSH home screen: light + apricot on the left, dark + mist blue on the right](docs/preview.png)
+![Air Glass on the DSH home screen: Frost · Light · Original on the left, Air · Dark · Mist Blue on the right](docs/preview.png)
 
 Screenshots are real UI captures from an isolated demo instance (no user sessions or workspaces).
+
+## Theme previews
+
+All 36 combinations of **style × light/dark × tint**, captured on a clean demo
+profile (DSH 0.3.0-rc.4, Air Glass 0.7.0, 1440×900). The first preview is
+**霜白 · 明亮 · 原色 (Frost · Light · Original)**. Within each style the rows go
+Original → Pine → Mist Blue → Apricot → Lilac → Graphite, light on the left and
+dark on the right. Full-size files live in
+[`docs/screens/previews/`](docs/screens/previews/).
+
+### Frost · 霜白
+*16px thin glass on cool paper. 冷白纸上的 16px 薄玻璃.*
+
+| Light · 明亮 | Dark · 暗黑 |
+| --- | --- |
+| ![霜白 · 明亮 · 原色](docs/screens/previews/frost-light-original.png)<br>**霜白 · 明亮 · 原色** | ![霜白 · 暗黑 · 原色](docs/screens/previews/frost-dark-original.png)<br>**霜白 · 暗黑 · 原色** |
+| ![霜白 · 明亮 · 松绿](docs/screens/previews/frost-light-pine.png)<br>**霜白 · 明亮 · 松绿** | ![霜白 · 暗黑 · 松绿](docs/screens/previews/frost-dark-pine.png)<br>**霜白 · 暗黑 · 松绿** |
+| ![霜白 · 明亮 · 雾蓝](docs/screens/previews/frost-light-blue.png)<br>**霜白 · 明亮 · 雾蓝** | ![霜白 · 暗黑 · 雾蓝](docs/screens/previews/frost-dark-blue.png)<br>**霜白 · 暗黑 · 雾蓝** |
+| ![霜白 · 明亮 · 暖杏](docs/screens/previews/frost-light-apricot.png)<br>**霜白 · 明亮 · 暖杏** | ![霜白 · 暗黑 · 暖杏](docs/screens/previews/frost-dark-apricot.png)<br>**霜白 · 暗黑 · 暖杏** |
+| ![霜白 · 明亮 · 藕紫](docs/screens/previews/frost-light-lilac.png)<br>**霜白 · 明亮 · 藕紫** | ![霜白 · 暗黑 · 藕紫](docs/screens/previews/frost-dark-lilac.png)<br>**霜白 · 暗黑 · 藕紫** |
+| ![霜白 · 明亮 · 石墨](docs/screens/previews/frost-light-graphite.png)<br>**霜白 · 明亮 · 石墨** | ![霜白 · 暗黑 · 石墨](docs/screens/previews/frost-dark-graphite.png)<br>**霜白 · 暗黑 · 石墨** |
+
+### Air · 空气
+*Gradient air field, 34px glass and a soft glow. 渐变空气场、34px 玻璃与柔和光晕.*
+
+| Light · 明亮 | Dark · 暗黑 |
+| --- | --- |
+| ![空气 · 明亮 · 原色](docs/screens/previews/air-light-original.png)<br>**空气 · 明亮 · 原色** | ![空气 · 暗黑 · 原色](docs/screens/previews/air-dark-original.png)<br>**空气 · 暗黑 · 原色** |
+| ![空气 · 明亮 · 松绿](docs/screens/previews/air-light-pine.png)<br>**空气 · 明亮 · 松绿** | ![空气 · 暗黑 · 松绿](docs/screens/previews/air-dark-pine.png)<br>**空气 · 暗黑 · 松绿** |
+| ![空气 · 明亮 · 雾蓝](docs/screens/previews/air-light-blue.png)<br>**空气 · 明亮 · 雾蓝** | ![空气 · 暗黑 · 雾蓝](docs/screens/previews/air-dark-blue.png)<br>**空气 · 暗黑 · 雾蓝** |
+| ![空气 · 明亮 · 暖杏](docs/screens/previews/air-light-apricot.png)<br>**空气 · 明亮 · 暖杏** | ![空气 · 暗黑 · 暖杏](docs/screens/previews/air-dark-apricot.png)<br>**空气 · 暗黑 · 暖杏** |
+| ![空气 · 明亮 · 藕紫](docs/screens/previews/air-light-lilac.png)<br>**空气 · 明亮 · 藕紫** | ![空气 · 暗黑 · 藕紫](docs/screens/previews/air-dark-lilac.png)<br>**空气 · 暗黑 · 藕紫** |
+| ![空气 · 明亮 · 石墨](docs/screens/previews/air-light-graphite.png)<br>**空气 · 明亮 · 石墨** | ![空气 · 暗黑 · 石墨](docs/screens/previews/air-dark-graphite.png)<br>**空气 · 暗黑 · 石墨** |
+
+### Solid · 纯色
+*No gradient, no blur — near-solid surfaces. 无渐变、无模糊的近实体表面.*
+
+| Light · 明亮 | Dark · 暗黑 |
+| --- | --- |
+| ![纯色 · 明亮 · 原色](docs/screens/previews/solid-light-original.png)<br>**纯色 · 明亮 · 原色** | ![纯色 · 暗黑 · 原色](docs/screens/previews/solid-dark-original.png)<br>**纯色 · 暗黑 · 原色** |
+| ![纯色 · 明亮 · 松绿](docs/screens/previews/solid-light-pine.png)<br>**纯色 · 明亮 · 松绿** | ![纯色 · 暗黑 · 松绿](docs/screens/previews/solid-dark-pine.png)<br>**纯色 · 暗黑 · 松绿** |
+| ![纯色 · 明亮 · 雾蓝](docs/screens/previews/solid-light-blue.png)<br>**纯色 · 明亮 · 雾蓝** | ![纯色 · 暗黑 · 雾蓝](docs/screens/previews/solid-dark-blue.png)<br>**纯色 · 暗黑 · 雾蓝** |
+| ![纯色 · 明亮 · 暖杏](docs/screens/previews/solid-light-apricot.png)<br>**纯色 · 明亮 · 暖杏** | ![纯色 · 暗黑 · 暖杏](docs/screens/previews/solid-dark-apricot.png)<br>**纯色 · 暗黑 · 暖杏** |
+| ![纯色 · 明亮 · 藕紫](docs/screens/previews/solid-light-lilac.png)<br>**纯色 · 明亮 · 藕紫** | ![纯色 · 暗黑 · 藕紫](docs/screens/previews/solid-dark-lilac.png)<br>**纯色 · 暗黑 · 藕紫** |
+| ![纯色 · 明亮 · 石墨](docs/screens/previews/solid-light-graphite.png)<br>**纯色 · 明亮 · 石墨** | ![纯色 · 暗黑 · 石墨](docs/screens/previews/solid-dark-graphite.png)<br>**纯色 · 暗黑 · 石墨** |
 
 ---
 
@@ -32,11 +77,11 @@ Requires DSH `>=0.2.2-rc.5 <0.4.0`. Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.4.
 2. **From npm**
 
    ```
-   dsh-air-glass-theme@0.1.5
+   dsh plugin --profile web add dsh-air-glass-theme
    ```
 
-   Use it as the install target of a format-1 plugin index entry, or paste it in
-   the plugin manager's install field when that accepts npm specs.
+   Pin a version with `dsh-air-glass-theme@0.7.0`. The package can also be used
+   as the install target of a format-1 plugin index entry.
 
 3. **Through a plugin index (git source)**
 

@@ -1,11 +1,11 @@
-![空气——默认的明亮风格](screens/home-air.png)
+![霜白 · 明亮 · 原色](screens/previews/frost-light-original.png)
 
-![设置 → 通用设置里的风格、明暗与色调](screens/settings-light.png)
+![设置 → 通用设置 → 空气玻璃](screens/settings-light.png)
 
-![霜白——冷纸上的 16px 薄玻璃](screens/home-frost.png)
+![空气 · 明亮 · 原色](screens/previews/air-light-original.png)
 
-![纯色——无渐变、无模糊](screens/home-solid.png)
+![纯色 · 明亮 · 原色](screens/previews/solid-light-original.png)
 
-![暗黑 + 空气 + 雾蓝](screens/home-dark-blue.png)
+![空气 · 暗黑 · 雾蓝](screens/previews/air-dark-blue.png)
 
-![暗黑 + 空气 + 松绿](screens/home-dark-pine.png)
+![空气 · 暗黑 · 松绿](screens/previews/air-dark-pine.png)

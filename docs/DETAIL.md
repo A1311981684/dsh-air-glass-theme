@@ -1,11 +1,11 @@
-![Air — the default light style](screens/home-air.png)
+![Frost · Light · Original](screens/previews/frost-light-original.png)
 
-![Style, light/dark and tint in Settings → General → Air Glass](screens/settings-light.png)
+![Settings → General → Air Glass](screens/settings-light.png)
 
-![Frost — thin 16px glass on cool paper](screens/home-frost.png)
+![Air · Light · Original](screens/previews/air-light-original.png)
 
-![Solid — no gradient, no blur](screens/home-solid.png)
+![Solid · Light · Original](screens/previews/solid-light-original.png)
 
-![Dark + Air + Mist Blue](screens/home-dark-blue.png)
+![Air · Dark · Mist Blue](screens/previews/air-dark-blue.png)
 
-![Dark + Air + Pine](screens/home-dark-pine.png)
+![Air · Dark · Pine](screens/previews/air-dark-pine.png)
