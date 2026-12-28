@@ -114,9 +114,11 @@ and blur as secondary cues.
 - Settings are stored per browser.
 - Panel styling uses DSH's hash-suffixed class names (`_sidebarCol`,
   `_centerCol`, `_rightbarCol`, composer `_card`); a DSH major UI refactor can
-  require selector updates. Tested against DSH 0.2.2-rc.5 and 0.3.0-rc.4; the
-  0.3.0 settings groups and Appearance cards (`--dsw-alias-appearance-selected-*`)
-  follow the ink-outline + tint-wash convention.
+  require selector updates. Tested against DSH 0.2.2-rc.5, 0.3.0-rc.4 and
+  0.4.0-rc.1; the 0.3.0 settings groups and Appearance cards
+  (`--dsw-alias-appearance-selected-*`) follow the ink-outline + tint-wash
+  convention, and the 0.4.0 client (workspace-first hero, two-pane plugin page)
+  still exposes the same class names and token set the theme targets.
 - DSH 0.3.0 added sidebar glass/wash tokens (`--dsw-specific-sidebar-glass-*`,
   `--dsw-specific-sidebar-wash-*`) that only apply on macOS; on Linux/Windows
   the theme's own sidebar glass layers are used. The theme does not and cannot

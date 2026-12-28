@@ -63,7 +63,7 @@ dark on the right. Full-size files live in
 
 ## Install
 
-Requires DSH `>=0.2.2-rc.5 <0.4.0`. Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.4.
+Requires DSH `>=0.2.2-rc.5 <0.5.0`. Tested on DSH 0.2.2-rc.5, 0.3.0-rc.4 and 0.4.0-rc.1.
 
 1. **Local / linked bundle**
 
@@ -80,7 +80,7 @@ Requires DSH `>=0.2.2-rc.5 <0.4.0`. Tested on DSH 0.2.2-rc.5 and 0.3.0-rc.4.
    dsh plugin --profile web add dsh-air-glass-theme
    ```
 
-   Pin a version with `dsh-air-glass-theme@0.7.0`. The package can also be used
+   Pin a version with `dsh-air-glass-theme@0.7.1`. The package can also be used
    as the install target of a format-1 plugin index entry.
 
 3. **Through a plugin index (git source)**
@@ -133,7 +133,8 @@ Do not run this alongside another full-shell theme.
 - `src/theme.css` — the only stylesheet source: design tokens (light/dark),
   shell layout, glass materials, styles, tints, motion. DSH 0.3.0's new
   Appearance-card tokens (selected outline/wash) and settings grouping are
-  covered alongside the 0.2.x tokens.
+  covered alongside the 0.2.x tokens; the 0.4.0 client keeps the same class
+  names and tokens the theme targets.
 - `tools/build.mjs` — inlines the stylesheet into `client.js` and raises every
   selector one specificity step with an `html[data-dsh-air-glass]` prefix (DSH
   mounts its theme/component sheets after client plugins, so equal-specificity
