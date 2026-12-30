@@ -617,33 +617,38 @@ body[data-ds-dark-theme] ::selection {
   background: var(--ag-ink) !important;
 }
 
-/* switches: an off switch must read as "off", not as disabled */
-[role='switch'] {
+/* switches: an off switch must read as "off", not as disabled.
+   DSH 0.4.0 also puts role="switch" on text action buttons (the plugin
+   enable/disable action) and on a toolbar control; only the capsule toggle
+   carries a `_switch` class, so scope the ink track to it and leave the
+   text buttons transparent. The Air Glass settings row buttons have no
+   class and carry their own inline switch styles. */
+[role='switch'][class*='_switch'] {
   box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.08) !important;
   transition: background-color 0.16s ease !important;
 }
 
-[role='switch'][aria-checked='false'] {
+[role='switch'][class*='_switch'][aria-checked='false'] {
   background: rgba(17, 17, 20, 0.2) !important;
 }
 
-[role='switch'][aria-checked='true'] {
+[role='switch'][class*='_switch'][aria-checked='true'] {
   background: var(--ag-ink) !important;
 }
 
-[role='switch']:disabled {
+[role='switch'][class*='_switch']:disabled {
   opacity: 0.38 !important;
 }
 
-body[data-ds-dark-theme] [role='switch'] {
+body[data-ds-dark-theme] [role='switch'][class*='_switch'] {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
 }
 
-body[data-ds-dark-theme] [role='switch'][aria-checked='false'] {
+body[data-ds-dark-theme] [role='switch'][class*='_switch'][aria-checked='false'] {
   background: rgba(255, 255, 255, 0.22) !important;
 }
 
-body[data-ds-dark-theme] [role='switch'][aria-checked='true'] {
+body[data-ds-dark-theme] [role='switch'][class*='_switch'][aria-checked='true'] {
   background: var(--ag-ink) !important;
 }
 

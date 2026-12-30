@@ -80,7 +80,7 @@ Requires DSH `>=0.2.2-rc.5 <0.5.0`. Tested on DSH 0.2.2-rc.5, 0.3.0-rc.4 and 0.4
    dsh plugin --profile web add dsh-air-glass-theme
    ```
 
-   Pin a version with `dsh-air-glass-theme@0.7.1`. The package can also be used
+   Pin a version with `dsh-air-glass-theme@0.7.2`. The package can also be used
    as the install target of a format-1 plugin index entry.
 
 3. **Through a plugin index (git source)**

@@ -108,6 +108,11 @@ and blur as secondary cues.
   its scroll area are paired as children of the same scroll region, opacity
   follows the remaining scroll distance (fully off at the bottom), and the
   binding rebuilds when the sidebar is replaced or the content resizes.
+- Switch styling is scoped to DSH's capsule switch
+  (`[role='switch'][class*='_switch']`). DSH 0.4.0 also puts `role="switch"` on
+  the plugin detail page's text action button ("停用插件 / 启用插件") and on a
+  trajectory toolbar control; a bare `[role='switch']` selector would paint
+  their background ink while their text stays ink, hiding the label.
 
 ## Known limitations
 
